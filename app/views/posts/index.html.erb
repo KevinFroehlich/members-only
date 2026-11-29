@@ -1,0 +1,21 @@
+<h1>All Posts:</h1>
+<% @posts.each do |post| %>
+<div>
+    <% if user_signed_in? %>
+    Usermail: <%= post.user.email %><br>
+    Post: <%= post.content %>
+    <% else %>
+   Post: <%= post.content %>
+
+    <% end %><br>
+
+</div>
+<% end %>
+<div>
+    <% if user_signed_in? %>
+<%= link_to "Create a new Post here!", new_post_path %>    
+<%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+<% else %>
+<%= link_to "Sign in", new_user_session_path %>
+<% end %>
+</div>
